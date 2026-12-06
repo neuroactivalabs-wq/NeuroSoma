@@ -158,7 +158,7 @@
     html: `<div class="wrap" style="padding-top:calc(24px + env(safe-area-inset-top,0px))">
       <div style="text-align:center"><img src="img/logo.png" alt="Logo NeuroSoma" width="150" height="156" style="height:150px;width:auto"></div>
       <div style="text-align:center;margin:14px 0 6px">${wm(34)}</div>
-      <div style="text-align:center;letter-spacing:.25em;color:var(--dark);font-size:15px">CALMA Y BIENESTAR</div>
+      <div style="text-align:center;letter-spacing:.25em;color:var(--dark);font-size:16px">CALMA Y BIENESTAR</div>
       <p style="text-align:center;font-size:23px;line-height:1.45;font-weight:500;margin:26px 0 14px">Un espacio para calmarte, dormir mejor y sentirte más tranquilo, a cualquier edad.</p>
       <p style="text-align:center;font-size:19px;line-height:1.6">NeuroSoma te guía paso a paso con ejercicios sencillos de respiración, movimiento y apoyo emocional. Sirven para el miedo, los nervios, el estrés, la tristeza y para cuando algo te asusta, como un temblor.</p>
       <div style="margin:26px 0 8px">
@@ -201,7 +201,7 @@
         <p>Elige una sección. Toca "Saber más" para ver de qué trata y "Entrar" cuando decidas.</p>
         <a class="cta" href="#/rescate">${ic('favorite', 36)}<div class="sp"><h2>Siento miedo ahora</h2><p>Si sientes miedo o nervios fuertes, toca aquí. Te guío paso a paso para volver a sentirte a salvo.</p></div>${ic('chevron_right', 28)}</a>
         ${installBox()}
-        ${isVip() ? '' : `<div class="soft" style="background:rgba(205,238,245,.6)"><p style="margin-bottom:6px;font-size:16px">Tienes una parte de los ejercicios. Los que tienen candado se abren con NeuroSoma VIP.</p><a class="link" href="#/vip">${ic('lock_open', 20)}Adquirir versión VIP · ${esc(CFG.PRECIO_TXT || '')}</a></div>`}
+        ${isVip() ? '' : `<div class="soft" style="background:rgba(205,238,245,.6)"><p style="margin-bottom:6px;font-size:17px">Tienes una parte de los ejercicios. Los que tienen candado se abren con NeuroSoma VIP.</p><a class="link" href="#/vip">${ic('lock_open', 20)}Adquirir versión VIP · ${esc(CFG.PRECIO_TXT || '')}</a></div>`}
         ${itemCard({ icon: 'download', title: 'Recursos', sub: 'Descarga para usar en cualquier momento. Imprime para usar en cualquier lugar.', href: '#/recursos' })}
         ${itemCard({ icon: 'print', title: 'Kit imprimible', sub: 'Seis hojas para imprimir: respiración, plan familiar, mochila, noche tranquila y más.', href: '#/kit', tag: '6 recursos' })}
         ${cats.map((c, i) => `<details class="cat" ${i === 0 ? 'open' : ''}><summary><span class="circ">${ic(c.icon, 27)}</span><div class="sp"><h2>${esc(c.title)}</h2><p>${esc(c.sub)}</p></div>${ic('expand_more', 28).replace('class="ic"', 'class="ic chev"')}</summary><div class="inner">${c.items.map(itemCard).join('')}</div></details>`).join('')}
@@ -227,7 +227,7 @@
       html: `${bar(m.title)}<div class="wrap">
         <div class="soft" style="padding:18px"><div class="row"><span style="color:var(--dark)">${ic(ICON_OF[m.icon] || 'spa', 30)}</span><h2 class="sp" style="font-size:22px">${esc(m.title)}</h2></div>
         <p style="font-size:19px;margin:10px 0 0">${esc(primera(m.sub))}</p>
-        ${isVip() ? '' : `<p class="k" style="font-size:16px;margin:8px 0 0">Tienes ${libres} de ${m.items.length} ejercicios.</p>`}
+        ${isVip() ? '' : `<p class="k" style="font-size:17px;margin:8px 0 0">Tienes ${libres} de ${m.items.length} ejercicios.</p>`}
         ${more(paras(extra))}</div>
         ${conGrupos ? grupos.map((g, i) => `<details class="cat" ${i === 0 ? 'open' : ''} style="background:rgba(228,246,250,.5);border-radius:22px"><summary><div class="sp"><h2 style="font-size:20px;color:var(--dark)">${esc(g.t)}</h2><p>${g.items.length} ${g.items.length === 1 ? 'ejercicio' : 'ejercicios'}</p></div>${ic('expand_more', 28).replace('class="ic"', 'class="ic chev"')}</summary><div class="inner">${g.items.map(exCard).join('')}</div></details>`).join('') : m.items.map(exCard).join('')}
       </div>`
@@ -280,7 +280,7 @@
     }
     const d = X.cur, timed = X.total > 0;
     const v = timed ? (1 - X.left / X.total) : (X.i + 1) / n;
-    const center = `${d.breath ? `<div id="xlab" style="font-weight:600;color:var(--dark);font-size:16px">Toma aire</div>` : ''}
+    const center = `${d.breath ? `<div id="xlab" style="font-weight:600;color:var(--dark);font-size:17px">Toma aire</div>` : ''}
       ${timed ? `<div class="big" id="xtime">${fmt(X.left)}</div>` : ''}
       ${timed ? `<div class="row" style="gap:10px"><button class="rb" id="xpp" data-act="x-pause" style="width:58px;height:58px" aria-label="Pausar">${ic('pause', 30)}</button><button class="rb s" data-act="x-next" style="width:44px;height:44px" aria-label="Saltar paso">${ic('skip_next', 26)}</button></div>`
         : `<button class="rb" data-act="x-next" style="width:66px;height:66px" aria-label="Listo, siguiente paso">${ic('check', 34)}</button>`}
@@ -326,14 +326,14 @@
   let B = null;
   R.resp = () => ({
     html: `${bar('Respiración guiada')}<div class="wrap"><div class="soft" style="padding:18px;font-size:17px"><p style="margin:0">Respirar es la forma más rápida de hablarle a tu cuerpo para que se calme. Aquí tienes cinco ritmos y cada uno sirve para algo distinto. Al abrir uno, te explico qué es, para qué sirve y cuándo usarlo, y un círculo te guía: crece cuando tomas aire y se achica cuando lo sueltas. Si no sabes cuál elegir, empieza por el primero.</p></div>
-      ${D.patterns.map((p, i) => { const lk = locked('resp' + i); return `<a class="soft row" style="text-decoration:none;color:inherit;padding:16px;${lk ? 'background:rgba(205,238,245,.5)' : ''}" href="${lk ? '#/vip' : '#/resp/' + i}"><div class="sp"><div style="font-weight:600;font-size:17px">${esc(p.title)}</div><div class="muted" style="font-size:15px">${esc(p.desc)}</div></div><span style="color:var(--dark)">${ic(lk ? 'lock' : 'play_arrow', 32)}</span></a>`; }).join('')}</div>`
+      ${D.patterns.map((p, i) => { const lk = locked('resp' + i); return `<a class="soft row" style="text-decoration:none;color:inherit;padding:16px;${lk ? 'background:rgba(205,238,245,.5)' : ''}" href="${lk ? '#/vip' : '#/resp/' + i}"><div class="sp"><div style="font-weight:600;font-size:17px">${esc(p.title)}</div><div class="muted" style="font-size:16px">${esc(p.desc)}</div></div><span style="color:var(--dark)">${ic(lk ? 'lock' : 'play_arrow', 32)}</span></a>`; }).join('')}</div>`
   });
   R.respS = (i) => {
     const p = D.patterns[+i]; if (!p) return notFound();
     if (locked('resp' + i)) return { redirect: '#/vip' };
     B = { p, tok: 0, running: false, cycles: 0 };
     return {
-      html: `${bar(p.title)}<div class="wrap"><div class="soft" style="font-size:15px">${paras(D.breathInfo[+i])}</div>
+      html: `${bar(p.title)}<div class="wrap"><div class="soft" style="font-size:16px">${paras(D.breathInfo[+i])}</div>
       <div class="stage" style="min-height:300px;justify-content:center"><div id="bc" style="width:270px;height:270px;border-radius:50%;background:rgba(92,207,227,.24);border:3px solid var(--cyan);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:scale(.667);transition:transform 1s ease-in-out"><div id="blab" style="font-weight:600;color:var(--dark);font-size:21px;text-align:center;padding:0 10px">Toca para comenzar</div><div class="big" id="bcnt" style="font-size:52px"></div></div></div>
       <div style="text-align:center"><button class="rb" id="bgo" data-act="b-toggle" style="width:70px;height:70px" aria-label="Empezar o pausar">${ic('play_arrow', 38)}</button><p class="muted small" style="margin-top:14px" id="bcy">Respiraciones completas: 0</p>
       <p class="muted small">Toca el botón para empezar o pausar. Sigue el círculo: crece cuando tomas aire y se achica cuando lo sueltas.</p></div></div>`,
@@ -366,15 +366,15 @@
     const circ = `<div class="ring"><svg width="268" height="268" viewBox="0 0 268 268"><circle cx="134" cy="134" r="130" fill="none" stroke="#CDEEF5" stroke-width="7"/><circle cx="134" cy="134" r="130" fill="none" stroke="#5CCFE3" stroke-width="7" stroke-linecap="round" stroke-dasharray="${RC}" stroke-dashoffset="${RC * (1 - v)}"/></svg>
       <div class="face">${done ? `<div style="color:var(--cyan)">${ic('check_circle', 46)}</div><a class="btn sm" href="#/resp/0">Respirar conmigo</a>` : `<div style="font-size:64px;font-weight:300;color:var(--dark);line-height:1">${st.n}</div><button class="rb" data-act="r-next" style="width:60px;height:60px" aria-label="Listo, siguiente">${ic('check', 32)}</button><div class="small muted">Toca cuando termines</div>`}</div></div>`;
     return `${bar('Estás a salvo', { noMusic: false })}<div class="wrap" style="text-align:center">
-      ${RS === 0 ? '<div class="soft" style="text-align:left;font-size:15px;line-height:1.6">Respira. Estás a salvo. Este ejercicio se llama 5-4-3-2-1 y sirve para volver al presente cuando sientes miedo o nervios fuertes: usas tus sentidos para recordarle a tu cerebro dónde estás. Dura unos 3 minutos. Ve a tu ritmo y toca el botón del círculo cuando termines cada paso.</div>' : ''}
+      ${RS === 0 ? '<div class="soft" style="text-align:left;font-size:16px;line-height:1.6">Respira. Estás a salvo. Este ejercicio se llama 5-4-3-2-1 y sirve para volver al presente cuando sientes miedo o nervios fuertes: usas tus sentidos para recordarle a tu cerebro dónde estás. Dura unos 3 minutos. Ve a tu ritmo y toca el botón del círculo cuando termines cada paso.</div>' : ''}
       ${done ? `<h2 style="font-size:26px;font-weight:600;margin:12px 0">Lo hiciste bien</h2><p>Ahora respira despacio: toma aire por la nariz y suelta el aire más lento de lo que lo tomaste. Si quieres, toca el botón del círculo y te acompaño con una respiración guiada.</p>`
-        : `<h2 style="font-size:26px;font-weight:600;margin:12px 0 10px">${esc(st.title)}</h2><p style="font-size:18px">${esc(st.text)}</p><p class="muted" style="font-size:15px;line-height:1.6">${esc(st.detail)}</p>`}
+        : `<h2 style="font-size:26px;font-weight:600;margin:12px 0 10px">${esc(st.title)}</h2><p style="font-size:18px">${esc(st.text)}</p><p class="muted" style="font-size:16px;line-height:1.6">${esc(st.detail)}</p>`}
       <div class="stage">${circ}</div></div>`;
   }
 
   /* ───── recursos ───── */
   const caps = () => `<div class="row" style="gap:14px;align-items:stretch;margin:18px 0 26px"><div class="cap sp" style="transform:rotate(-4deg)">Descarga para usar en cualquier momento</div><div class="cap sp" style="transform:rotate(4deg)">Imprime para usar en cualquier lugar</div></div>`;
-  const brandHead = () => `<div class="row" style="gap:12px"><img src="img/logo.png" alt="" width="78" height="81" style="height:78px;width:auto"><div>${wm(22)}<div style="font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--dark)">CALMA Y BIENESTAR</div></div></div>`;
+  const brandHead = () => `<div class="row" style="gap:12px"><img src="img/logo.png" alt="" width="78" height="81" style="height:78px;width:auto"><div>${wm(22)}<div style="font-size:16px;letter-spacing:.2em;font-weight:700;color:var(--dark)">CALMA Y BIENESTAR</div></div></div>`;
   R.recursos = () => ({
     html: `${bar('Recursos')}<div class="wrap">${brandHead()}<h2 style="font-size:40px;font-weight:700;color:var(--purple);text-align:center;margin:12px 0">Recursos</h2>${caps()}
       ${RECURSOS.map(r => `<a class="rbtn" href="#/r/${r.n}"><div class="sp"><b>RECURSO # ${r.n}</b><span>${esc(r.title)}</span></div>${ic('chevron_right', 32)}</a>`).join('')}
@@ -418,7 +418,7 @@
     const now = new Date(), week = [];
     for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(now.getDate() - i); week.push({ v: store.get(dkey(d)), l: ['D', 'L', 'M', 'M', 'J', 'V', 'S'][d.getDay()] }); }
     const today = week[6].v;
-    return { html: `${bar('Diario de ánimo', { back: '#/home' })}<div class="wrap"><p style="font-size:16px;line-height:1.6">Este diario te ayuda a darte cuenta de cómo te sientes cada día. Toca la carita que más se parezca a hoy y, después de unos días, verás tu semana en barras: así notas qué días son más difíciles y qué cosas te hacen bien. Es solo para ti y se guarda en tu teléfono.</p>
+    return { html: `${bar('Diario de ánimo', { back: '#/home' })}<div class="wrap"><p style="font-size:17px;line-height:1.6">Este diario te ayuda a darte cuenta de cómo te sientes cada día. Toca la carita que más se parezca a hoy y, después de unos días, verás tu semana en barras: así notas qué días son más difíciles y qué cosas te hacen bien. Es solo para ti y se guarda en tu teléfono.</p>
       <h2 style="font-size:22px;font-weight:300;margin:18px 0 6px">¿Cómo te sientes hoy?</h2>
       <div class="faces">${FACES.map((f, i) => `<div style="text-align:center"><button class="face-b ${today === i ? 'on' : ''}" data-act="mood" data-arg="${i}" aria-label="${NAMES[i]}">${f}</button><div class="small">${NAMES[i]}</div></div>`).join('')}</div>
       <h3 style="font-size:18px;margin:30px 0 4px">Tu última semana</h3><div class="bars">${week.map(w => `<i class="${w.v == null ? 'e' : ''}" style="height:${w.v == null ? 8 : 24 + w.v * 26}px"></i>`).join('')}</div>
@@ -495,7 +495,7 @@
       <div class="stepn"><i>2</i><div style="flex:1"><b>Envía tu comprobante y tu ID por WhatsApp</b><br><span class="muted small">Manda la captura del pago. El ID es el código de este teléfono: va en el mensaje. Te devolvemos tu código de activación.</span><div class="codebox" style="margin:8px 0">${esc(id)}</div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" style="border:2px solid var(--mist)" data-act="copyid" data-arg="${esc(id)}">${ic('content_copy', 20)}Copiar ID</button>${wa ? `<a class="btn sm" href="${wa}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>` : ''}</div></div></div>
       <div class="stepn"><i>3</i><div style="flex:1"><b>Escribe tu código</b>
-        <div class="field" style="margin-top:8px"><label for="vc" class="small" style="font-weight:400">Código de activación (pégalo completo)</label><textarea id="vc" rows="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Pega aquí tu código" style="font-size:14px;word-break:break-all"></textarea></div>
+        <div class="field" style="margin-top:8px"><label for="vc" class="small" style="font-weight:400">Código de activación (pégalo completo)</label><textarea id="vc" rows="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Pega aquí tu código" style="font-size:16px;word-break:break-all"></textarea></div>
         <p class="err" id="verr" hidden>Ese código no es válido para este teléfono. Revisa que esté bien escrito.</p>${btn('Activar VIP', 'vip-go')}</div></div>
       <p class="muted small">Tu código funciona solo en este teléfono. Si borras los datos del navegador, tu ID se mantiene en este dispositivo y puedes volver a escribir el mismo código.</p></div>` };
   };
