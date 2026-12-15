@@ -565,9 +565,10 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').then(reg => {
+        let recargado = false; const habia = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia && !recargado) { recargado = true; location.reload(); } });
         reg.addEventListener('updatefound', () => {
           const nw = reg.installing; if (!nw) return;
-          nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) { const t = document.getElementById('toast'); t.innerHTML = 'Hay una versión nueva. <button class="link" style="color:#9be7f3" id="reload">Actualizar</button>'; t.classList.add('on'); t.style.pointerEvents = 'auto'; document.getElementById('reload').onclick = () => location.reload(); } });
+          nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) { const t = document.getElementById('toast'); t.innerHTML = 'Hay una versión nueva. <button class="link" style="color:#9be7f3" id="reload">Actualizar</button>'; t.classList.add('on'); t.style.pointerEvents = 'auto'; document.getElementById('reload').onclick = () => { nw.postMessage('skip'); location.reload(); }; } });
         });
       }).catch(() => {});
     });
