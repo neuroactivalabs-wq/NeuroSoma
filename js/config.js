@@ -5,12 +5,9 @@
 window.CONFIG = {
   // Tu WhatsApp para recibir el ID del cliente. Solo números, con código de país. Ejemplo Panamá: "50761234567"
   WA_NUMBER: "50764387978",
-  // Cómo se paga NeuroSoma VIP: PayPal o Yappy. El comprobante y el ID se envían por WhatsApp (WA_NUMBER).
-  PAYPAL_URL: "https://paypal.me/jesusbarrios06",
-  PAYPAL_MONTO: "2.99USD",
-  YAPPY: "67684866",        // no se muestra en pantalla: el botón lo copia para pegarlo en Yappy
-  YAPPY_NOMBRE: "Jesus Barrios",
-  YAPPY_URL: "",            // si tienes enlace de cobro de Yappy, ponlo aquí y el botón lo abre
+  // Cómo se paga NeuroSoma VIP: con tarjeta en la página de pago de Neuroactiva Labs (Gumroad),
+  // que entrega el código al momento. La app agrega el ID del teléfono al enlace.
+  COMPRAR_URL: "https://neuroactiva.pages.dev/comprar/?app=neurosoma&plan=vip",
   // Precio que se muestra en la pantalla VIP
   PRECIO_TXT: "US$2.99",
   // Recursos imprimibles (1 al 6) que se pueden usar gratis. Los demás se abren con VIP.
