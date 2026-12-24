@@ -9,7 +9,7 @@ window.CONFIG = {
   // que entrega el código al momento. La app agrega el ID del teléfono al enlace.
   COMPRAR_URL: "https://neuroactiva.pages.dev/comprar/?app=neurosoma&plan=vip",
   // Precio que se muestra en la pantalla VIP
-  PRECIO_TXT: "US$2.99",
+  PRECIO_TXT: "US$9.99",
   // Recursos imprimibles (1 al 6) que se pueden usar gratis. Los demás se abren con VIP.
   KIT_LIBRES: [1, 2],
   // LLAVE PÚBLICA para comprobar códigos de activación. Es pública a propósito: NO sirve para crear códigos.
